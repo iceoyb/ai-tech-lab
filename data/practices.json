@@ -1,6 +1,18 @@
 {
   "practices": [
     {
+      "title": "Attack Policy Selection can Mislead Monitor Evaluators",
+      "summary": "攻击策略选择如何误导监控评估器：LLM Agent 安全工程中的隐蔽失效模式 在 LLM Agent 的部署实践中，监控评估器（Monitor Evaluato...",
+      "tags": [
+        "工程",
+        "Agent",
+        "LLM",
+        "推理"
+      ],
+      "date": "2026-11-29",
+      "url": "2026-w48-practice.html"
+    },
+    {
       "title": "AgentRoboCritic: Understanding the Capability of Frontier Agents on Direct Robot Control",
       "summary": "BackgroundBest practice content for AgentRoboCritic: Understanding the Capabilit...",
       "tags": [
