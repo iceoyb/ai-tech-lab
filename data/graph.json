@@ -1,11 +1,11 @@
 {
   "stats": {
-    "total_nodes": 566,
-    "total_edges": 3228,
+    "total_nodes": 567,
+    "total_edges": 3239,
     "categories": {
       "学术": 5,
       "工具": 74,
-      "工程": 93,
+      "工程": 94,
       "应用": 29,
       "未分类": 5,
       "架构": 156,
@@ -16,6 +16,21 @@
     }
   },
   "nodes": [
+    {
+      "id": "c342800732ed",
+      "title": "Attack Policy Selection can Mislead Monitor Evaluators",
+      "category": "工程",
+      "tags": [
+        "Agent",
+        "LLM",
+        "推理",
+        "部署",
+        "评估"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-11-28T21:02:09.112795"
+    },
     {
       "id": "bf0a00c296d3",
       "title": "Can image generation help visual reasoning? An empirical study",
@@ -26750,6 +26765,72 @@
       "target": "1c35733146af",
       "relation": "similar",
       "weight": 0.9
+    },
+    {
+      "source": "c342800732ed",
+      "target": "f69b082ac17f",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "c342800732ed",
+      "target": "ba4ccebaf13e",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "c342800732ed",
+      "target": "aed7f6c57da2",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "c342800732ed",
+      "target": "5c46da6ec9d4",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "c342800732ed",
+      "target": "075e8a577674",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "c5c793263230",
+      "target": "c342800732ed",
+      "relation": "similar",
+      "weight": 0.9
+    },
+    {
+      "source": "96c09b88e4c7",
+      "target": "c342800732ed",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "f69b082ac17f",
+      "target": "c342800732ed",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "ba4ccebaf13e",
+      "target": "c342800732ed",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "aed7f6c57da2",
+      "target": "c342800732ed",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "6e8f762d5209",
+      "target": "c342800732ed",
+      "relation": "similar",
+      "weight": 0.6
     }
   ]
 }
