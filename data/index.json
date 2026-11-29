@@ -4,6 +4,14 @@
   "updates": [
     {
       "type": "paper",
+      "title": "Attack Policy Selection can Mislead Monitor Evaluators",
+      "summary": "工程 · ⭐⭐⭐",
+      "date": "2026-11-28",
+      "category": "工程",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
       "title": "Can image generation help visual reasoning? An empirical study",
       "summary": "应用 · ⭐⭐⭐",
       "date": "2026-11-27",
@@ -16,14 +24,6 @@
       "summary": "学术 · ⭐⭐⭐",
       "date": "2026-11-26",
       "category": "学术",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "CO-GRAFT: Attributing Reinforcement Learning Gains in Search Agents via Role-Level Policy Grafting",
-      "summary": "架构 · ⭐⭐⭐",
-      "date": "2026-11-24",
-      "category": "架构",
       "url": "graph.html"
     },
     {
@@ -51,5 +51,5 @@
       "url": "weekly/"
     }
   ],
-  "latest_date": "2026-11-27"
+  "latest_date": "2026-11-28"
 }
