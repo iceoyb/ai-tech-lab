@@ -1,6 +1,17 @@
 {
   "papers": [
     {
+      "title": "Tokenisation is not in APX",
+      "summary": "深度论文评述：Tokenisation is not in APX 在算法复杂性理论与字符串压缩的交叉领域，一个长期被默认接受的经验性论断是：最优分词（toke...",
+      "tags": [
+        "学术",
+        "压缩"
+      ],
+      "date": "2026-11-29",
+      "url": "2026-w48-paper.html",
+      "deep_url": "2026-w48-paper-deep.html"
+    },
+    {
       "title": "AgentRoboCritic: Understanding the Capability of Frontier Agents on Direct Robot Control",
       "summary": "OverviewPaper review for AgentRoboCritic: Understanding the Capability of Fronti...",
       "tags": [
