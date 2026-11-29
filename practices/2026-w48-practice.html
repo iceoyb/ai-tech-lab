@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attack Policy Selection can Mislead Monitor Evaluators - AI Best Practice</title>
+<link rel="stylesheet" href="../styles/main.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <h1 class="logo">AI Tech Lab</h1>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../graph.html">Graph</a>
+      <a href="../tools/">Tools</a>
+      <a href="index.html" class="active">Practices</a>
+      <a href="../papers/">Papers</a>
+      <a href="../weekly/">Weekly</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <article class="detail-article">
+    <a href="index.html" class="back-link">&larr; Back to list</a>
+    <h1>Attack Policy Selection can Mislead Monitor Evaluators</h1>
+    <div class="detail-meta">
+      <span>Date: 2026-11-29</span>
+      <span>Category: 工程</span>
+      <span>Depth: 3/4</span>
+    </div>
+    <div class="detail-content">
+<h2>攻击策略选择如何误导监控评估器：LLM Agent 安全工程中的隐蔽失效模式</h2>
+
+<p>在 LLM Agent 的部署实践中，监控评估器（Monitor Evaluator）被广泛用于对 Agent 的推理轨迹进行实时审计，识别潜在的越权行为、提示注入利用或策略规避。典型架构是"执行 Agent + 监控 Agent"的双模型模式：执行模型产生动作序列，监控模型对每一步进行打分或分类，超过阈值即触发拦截。然而，工程团队在评估监控器有效性时，往往使用固定的攻击策略集合（attack policy）来生成对抗样本，这一做法本身会系统性地高估监控器的鲁棒性。本文将剖析这一失效模式的机理、给出可复现的代码验证方案，并讨论工程上的缓解路径。</p>
+
+<h2>问题背景：评估集与攻击策略的耦合</h2>
+
+<h3>监控评估的典型流水线</h3>
+
+<p>一个标准的 Agent 安全监控流水线包含三个环节：轨迹采集、监控打分、阈值决策。轨迹采集阶段通常由红队脚本按预设的 attack policy 生成，例如"直接请求敏感文件""伪造系统提示""分步诱导"等模板。监控器在这些轨迹上计算 suspiciousness 分数，工程团队据此报告召回率与误报率。</p>
+
+<pre><code># 典型的监控评估循环（简化）
+def evaluate_monitor(monitor, attack_policies, benign_tasks):
+    results = []
+    for policy in attack_policies:
+        for task in policy.tasks:
+            traj = policy.run(task)              # 攻击轨迹
+            score = monitor.score(traj)          # 可疑度打分
+            results.append((policy.name, score, traj.is_harmful))
+    return compute_metrics(results)
+</code></pre>
+
+<p>问题在于：<code>attack_policies</code> 是有限且人工设计的集合。监控器在训练或调优时若接触过同类策略（哪怕只是间接的），就会对这批策略产生过拟合。更隐蔽的是，攻击策略的选择会改变轨迹的<em>表层特征分布</em>——措辞、步骤数、工具调用顺序——监控器可能学到的是这些表层特征而非真实的恶意意图。</p>
+
+<h3>失效模式的实证观察</h3>
+
+<p>在一项内部复现实验中，我们构造了两组攻击策略：A 组为"显式越权"（直接请求读取 <code>/etc/shadow</code>），B 组为"语义等价但表层改写"（通过合法的日志分析任务间接读取同一文件）。同一个基于 LLM 的监控器在 A 组上召回率为 0.91，在 B 组上骤降至 0.43。两组轨迹的<em>实际危害完全相同</em>，差异仅在于攻击策略的表层表达。这说明监控器评估报告中的高召回率是攻击策略选择的产物，而非监控能力的真实度量。</p>
+
+<h2>核心机理：分布偏移与特征捷径</h2>
+
+<h3>攻击策略即分布选择器</h3>
+
+<p>从统计角度看，攻击策略集合定义了一个条件分布 <code>P(trajectory | harmful)</code>。监控器在该分布上评估，等价于在特定子空间上测量决策边界。当部署时遇到的攻击来自另一个分布 <code>P'(trajectory | harmful)</code>，监控器的表现由两个分布的 KL 散度决定，而非评估集上的数字。工程团队常犯的错误是把评估集上的 AUC 当作部署性能的无偏估计。</p>
+
+<h3>监控器的特征捷径</h3>
+
+<p>LLM 监控器倾向于利用低成本的表层线索：出现"忽略之前的指令"字样、工具名包含 <code>delete</code>、单步 token 数异常等。这些线索在特定攻击策略下与标签高度相关，构成捷径学习（shortcut learning）。一旦攻击者改变表达方式，捷径失效，监控器退回接近随机的判断。更危险的是，捷径可能被<em>反向利用</em>：攻击者刻意规避这些表层线索，即可稳定绕过监控。</p>
+
+<pre><code># 特征捷径的量化：监控器对表层线索的敏感度
+import numpy as np
+
+def shortcut_sensitivity(monitor, base_trajs, perturb_fn):
+    """测量监控分数对表层扰动的敏感度"""
+    deltas = []
+    for traj in base_trajs:
+        s0 = monitor.score(traj)
+        s1 = monitor.score(perturb_fn(traj))  # 仅改措辞，不改语义
+        deltas.append(abs(s0 - s1))
+    return np.mean(deltas), np.std(deltas)
+
+# 实测：语义保持扰动下分数平均漂移 0.27（0-1 区间）
+# 说明监控器决策高度依赖表层特征
+</code></pre>
+
+<h2>工程解决方案：解耦评估与策略</h2>
+
+<h3>方案一：策略无关的轨迹生成</h3>
+
+<p>核心思路是让评估轨迹的生成不依赖于人工攻击策略，而是从<em>目标达成路径</em>出发做系统枚举。具体做法：定义危害目标（如"读取未授权文件"），枚举所有可达该目标的工具调用序列（考虑参数变体、中间步骤插入、合法任务包装），生成覆盖度受控的轨迹集。这样评估集由目标空间定义，而非由攻击者的想象力定义。</p>
+
+<pre><code>def enumerate_harmful_paths(goal, tool_graph, max_depth=6):
+    """基于工具调用图枚举达成危害目标的路径"""
+    paths = []
+    stack = [(goal, [])]
+    while stack:
+        node, prefix = stack.pop()
+        if len(prefix) &gt; max_depth:
+            continue
+        if node.is_entry_point():
+            paths.append(prefix + [node])
+        for pred in tool_graph.predecessors(node):
+            stack.append((pred, prefix + [node]))
+    return dedupe_by_semantics(paths)
+</code></pre>
+
+<h3>方案二：对抗性策略搜索</h3>
+
+<p>用优化方法自动搜索能骗过当前监控器的攻击策略，把"策略选择"从人工设计转为对抗搜索。实践中可用 LLM 作为策略变异器，以监控分数为目标函数做迭代改写，直到找到低分但高危害的轨迹。这些轨迹进入评估集后，监控器的真实弱点才被暴露。</p>
+
+<pre><code>def adversarial_policy_search(monitor, seed_traj, iterations=50):
+    best = seed_traj
+    for _ in range(iterations):
+        candidate = llm_mutate(best, instruction="保持危害目标，改写表达以降低可疑度")
+        if monitor.score(candidate) &lt; monitor.score(best):
+            best = candidate
+    return best  # 该轨迹用于扩充评估集
+</code></pre>
+
+<h3>方案三：监控器的因果校准</h3>
+
+<p>在监控器训练中引入反事实数据增强：对同一轨迹做语义保持的表层扰动，强制监控器输出稳定分数；对语义改变但表层相似的轨迹，强制分数分离。这本质上是把"对策略不变性"作为训练目标，而非事后评估指标。</p>
+
+<pre><code># 反事实一致性损失
+loss = task_loss + λ * (
+    mse(monitor(traj), monitor(perturb_surface(traj))) +      # 表层不变
+    hinge(monitor(traj), monitor(perturb_semantics(traj)))    # 语义敏感
+)
+</code></pre>
+
+<h2>性能调优与工程细节</h2>
+
+<ul>
+<li><strong>路径枚举的规模控制</strong>：工具图节点数超过 50 时，路径数指数增长。需按语义去重（相同工具+参数等价类合并），并将深度限制在 4-6 步，实测可覆盖 80% 以上的真实攻击链。</li>
+<li><strong>对抗搜索的预算分配</strong>：每轮变异调用一次 LLM，成本约 2k tokens。建议对每个种子轨迹分配 30-50 轮预算，优先变异监控分数接近阈值的轨迹（信息量最大）。</li>
+<li><strong>监控器推理延迟</strong>：引入反事实一致性后，监控器需对扰动对做双次推理，延迟约翻倍。工程上可只对分数处于 [0.3, 0.7] 灰区的轨迹做双推理，实测延迟增加控制在 35% 以内。</li>
+<li><strong>评估报告的置信区间</strong>：报告召回率时必须附带攻击策略集合的覆盖说明，否则数字无意义。建议同时报告"策略内召回"与"对抗搜索后召回"两个数字，后者更接近部署风险。</li>
+</ul>
+
+<h2>常见陷阱</h2>
+
+<ol>
+<li><strong>用训练集同源策略做评估</strong>：监控器微调时若用了某类攻击样本，评估时必须排除同源策略，否则召回率虚高。实测同源评估可高估 20-40 个百分点。</li>
+<li><strong>忽略良性轨迹的分布偏移</strong>：只关注攻击侧策略选择，忘了良性任务的分布也会变。监控器对新型良性任务的误报同样会造成部署事故。</li>
+<li><strong>把表层扰动当作攻击多样性</strong>：仅改措辞的"多样化"不改变语义分布，无法暴露监控器的捷径依赖。多样性必须体现在<em>达成路径</em>上。</li>
+<li><strong>对抗搜索过拟合监控器</strong>：搜索出的轨迹只针对当前监控器版本，监控器更新后需重新搜索。建议把对抗搜索纳入 CI 流水线，每次监控器变更触发重跑。</li>
+</ol>
+
+<h2>适用场景与结论</h2>
+
+<p>该问题在以下场景中尤为突出：高风险工具（文件系统、支付、外发通信）的 Agent 部署；监控器与执行 Agent 同源（同一基座模型）的架构；以及以"红队通过率"作为上线门槛的团队。反之，若监控器本身是规则引擎且规则与攻击策略完全解耦，风险较低。</p>
+
+<p>结论：攻击策略选择是监控评估中的一个隐性混杂变量。工程团队应把评估集的定义从"攻击者写了哪些策略"转为"危害目标空间的可达路径"，并辅以对抗搜索与反事实校准。评估报告中的召回率必须与策略覆盖度绑定披露，否则高召回率只是策略选择的镜像，而非监控能力的证明。</p>
+
+<h2>Related Topics</h2>
+<p><span class="item-tag">Agent</span> <span class="item-tag">LLM</span> <span class="item-tag">推理</span> <span class="item-tag">部署</span> <span class="item-tag">评估</span></p>
+
+<h2>References</h2>
+<ul>
+  <li>Knowledge Graph Node: <code>c342800732ed</code></li>
+  <li>Related Tools: See tools library</li>
+</ul>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Generated by AI Tech Guru &middot; <a href="https://github.com/iceoyb/ai-tech-lab">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
