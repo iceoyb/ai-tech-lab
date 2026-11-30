@@ -4,26 +4,26 @@
   "updates": [
     {
       "type": "paper",
+      "title": "Tracking Any Point with Agentic Visual Reasoning",
+      "summary": "架构 · ⭐⭐⭐",
+      "date": "2026-11-30",
+      "category": "架构",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
+      "title": "Diverse Alternative Reasoning Traces for Hard Math Problems",
+      "summary": "架构 · ⭐⭐⭐",
+      "date": "2026-11-29",
+      "category": "架构",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
       "title": "Attack Policy Selection can Mislead Monitor Evaluators",
       "summary": "工程 · ⭐⭐⭐",
       "date": "2026-11-28",
       "category": "工程",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "Can image generation help visual reasoning? An empirical study",
-      "summary": "应用 · ⭐⭐⭐",
-      "date": "2026-11-27",
-      "category": "应用",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "Tokenisation is not in APX",
-      "summary": "学术 · ⭐⭐⭐",
-      "date": "2026-11-26",
-      "category": "学术",
       "url": "graph.html"
     },
     {
@@ -51,5 +51,5 @@
       "url": "weekly/"
     }
   ],
-  "latest_date": "2026-11-28"
+  "latest_date": "2026-11-30"
 }
