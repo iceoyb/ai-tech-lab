@@ -1,14 +1,14 @@
 {
   "stats": {
-    "total_nodes": 567,
-    "total_edges": 3239,
+    "total_nodes": 569,
+    "total_edges": 3253,
     "categories": {
       "学术": 5,
       "工具": 74,
       "工程": 94,
       "应用": 29,
       "未分类": 5,
-      "架构": 156,
+      "架构": 158,
       "测试": 1,
       "理论": 49,
       "算法": 52,
@@ -16,6 +16,36 @@
     }
   },
   "nodes": [
+    {
+      "id": "1b64048a7455",
+      "title": "Tracking Any Point with Agentic Visual Reasoning",
+      "category": "架构",
+      "tags": [
+        "Agent",
+        "LLM",
+        "RAG",
+        "多模态",
+        "推理"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-11-30T08:02:13.082080"
+    },
+    {
+      "id": "262741ad709c",
+      "title": "Diverse Alternative Reasoning Traces for Hard Math Problems",
+      "category": "架构",
+      "tags": [
+        "LLM",
+        "RAG",
+        "推理",
+        "训练",
+        "评估"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-11-29T21:01:57.773195"
+    },
     {
       "id": "c342800732ed",
       "title": "Attack Policy Selection can Mislead Monitor Evaluators",
@@ -26831,6 +26861,90 @@
       "target": "c342800732ed",
       "relation": "similar",
       "weight": 0.6
+    },
+    {
+      "source": "262741ad709c",
+      "target": "6d95b1e9eeb2",
+      "relation": "similar",
+      "weight": 1.7
+    },
+    {
+      "source": "262741ad709c",
+      "target": "3b877ed7e9bd",
+      "relation": "similar",
+      "weight": 1.5
+    },
+    {
+      "source": "262741ad709c",
+      "target": "98d75733915b",
+      "relation": "similar",
+      "weight": 1.5
+    },
+    {
+      "source": "262741ad709c",
+      "target": "2007fb053d73",
+      "relation": "similar",
+      "weight": 1.5
+    },
+    {
+      "source": "262741ad709c",
+      "target": "075e8a577674",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "609f78a5cf88",
+      "target": "262741ad709c",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "b8874100c4a1",
+      "target": "262741ad709c",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "10a372a71033",
+      "target": "262741ad709c",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "9476ec992d7b",
+      "target": "262741ad709c",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "1b64048a7455",
+      "target": "7d90bf026363",
+      "relation": "similar",
+      "weight": 1.7
+    },
+    {
+      "source": "1b64048a7455",
+      "target": "0090962f5141",
+      "relation": "similar",
+      "weight": 1.7
+    },
+    {
+      "source": "1b64048a7455",
+      "target": "075e8a577674",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "1b64048a7455",
+      "target": "a8d020178d61",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "1b64048a7455",
+      "target": "ec3d1646018b",
+      "relation": "similar",
+      "weight": 1.1
     }
   ]
 }
