@@ -1,14 +1,14 @@
 {
   "stats": {
-    "total_nodes": 569,
-    "total_edges": 3253,
+    "total_nodes": 570,
+    "total_edges": 3260,
     "categories": {
       "学术": 5,
       "工具": 74,
       "工程": 94,
       "应用": 29,
       "未分类": 5,
-      "架构": 158,
+      "架构": 159,
       "测试": 1,
       "理论": 49,
       "算法": 52,
@@ -16,6 +16,21 @@
     }
   },
   "nodes": [
+    {
+      "id": "ff43ec4420d1",
+      "title": "Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments",
+      "category": "架构",
+      "tags": [
+        "Agent",
+        "LLM",
+        "评估",
+        "视觉",
+        "机器人"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-01T08:02:11.597032"
+    },
     {
       "id": "1b64048a7455",
       "title": "Tracking Any Point with Agentic Visual Reasoning",
@@ -26943,6 +26958,48 @@
     {
       "source": "1b64048a7455",
       "target": "ec3d1646018b",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "7d90bf026363",
+      "target": "1b64048a7455",
+      "relation": "similar",
+      "weight": 1.7
+    },
+    {
+      "source": "0090962f5141",
+      "target": "1b64048a7455",
+      "relation": "similar",
+      "weight": 1.7
+    },
+    {
+      "source": "ff43ec4420d1",
+      "target": "fbca7c1eac6d",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "ff43ec4420d1",
+      "target": "cabccfb914e0",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "ff43ec4420d1",
+      "target": "075e8a577674",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "ff43ec4420d1",
+      "target": "ec3d1646018b",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "ff43ec4420d1",
+      "target": "9af1d14c3416",
       "relation": "similar",
       "weight": 1.1
     }
