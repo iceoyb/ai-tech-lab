@@ -4,6 +4,14 @@
   "updates": [
     {
       "type": "paper",
+      "title": "When and Why Muon Wins: A Complexity-Theoretic Separation from SGD",
+      "summary": "架构 · ⭐⭐⭐",
+      "date": "2026-12-01",
+      "category": "架构",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
       "title": "Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments",
       "summary": "架构 · ⭐⭐⭐",
       "date": "2026-12-01",
@@ -15,14 +23,6 @@
       "title": "Tracking Any Point with Agentic Visual Reasoning",
       "summary": "架构 · ⭐⭐⭐",
       "date": "2026-11-30",
-      "category": "架构",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "Diverse Alternative Reasoning Traces for Hard Math Problems",
-      "summary": "架构 · ⭐⭐⭐",
-      "date": "2026-11-29",
       "category": "架构",
       "url": "graph.html"
     },
