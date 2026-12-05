@@ -1,14 +1,14 @@
 {
   "stats": {
-    "total_nodes": 572,
-    "total_edges": 3271,
+    "total_nodes": 573,
+    "total_edges": 3278,
     "categories": {
       "学术": 5,
       "工具": 74,
       "工程": 94,
       "应用": 29,
       "未分类": 5,
-      "架构": 161,
+      "架构": 162,
       "测试": 1,
       "理论": 49,
       "算法": 52,
@@ -16,6 +16,18 @@
     }
   },
   "nodes": [
+    {
+      "id": "bd58e6841cd0",
+      "title": "What the Judge Sees Decides What It Measures: Checking Training Labels with LLM Judges on Verifiable Financial QA",
+      "category": "架构",
+      "tags": [
+        "LLM",
+        "训练"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-03T21:02:15.801436"
+    },
     {
       "id": "f848e846979b",
       "title": "Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents",
@@ -27095,6 +27107,48 @@
       "target": "a8d020178d61",
       "relation": "similar",
       "weight": 1.4
+    },
+    {
+      "source": "7d90bf026363",
+      "target": "f848e846979b",
+      "relation": "similar",
+      "weight": 1.7
+    },
+    {
+      "source": "0090962f5141",
+      "target": "f848e846979b",
+      "relation": "similar",
+      "weight": 1.7
+    },
+    {
+      "source": "bd58e6841cd0",
+      "target": "a8d020178d61",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "bd58e6841cd0",
+      "target": "9af1d14c3416",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "bd58e6841cd0",
+      "target": "214ee5ba46f6",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "bd58e6841cd0",
+      "target": "b009af9b2faf",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "bd58e6841cd0",
+      "target": "30bbe9cb3b17",
+      "relation": "similar",
+      "weight": 0.8
     }
   ]
 }
