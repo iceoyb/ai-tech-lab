@@ -4,6 +4,14 @@
   "updates": [
     {
       "type": "paper",
+      "title": "What the Judge Sees Decides What It Measures: Checking Training Labels with LLM Judges on Verifiable Financial QA",
+      "summary": "架构 · ⭐⭐⭐",
+      "date": "2026-12-03",
+      "category": "架构",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
       "title": "Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents",
       "summary": "架构 · ⭐⭐⭐",
       "date": "2026-12-03",
@@ -13,14 +21,6 @@
     {
       "type": "paper",
       "title": "When and Why Muon Wins: A Complexity-Theoretic Separation from SGD",
-      "summary": "架构 · ⭐⭐⭐",
-      "date": "2026-12-01",
-      "category": "架构",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments",
       "summary": "架构 · ⭐⭐⭐",
       "date": "2026-12-01",
       "category": "架构",
