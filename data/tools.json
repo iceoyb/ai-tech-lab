@@ -16,8 +16,8 @@
       "description": "ML实验追踪平台",
       "category": "工具",
       "usage_count": 1,
-      "success_rate": 0.0,
-      "last_used": "2026-12-02T07:00:50.750292",
+      "success_rate": 1.0,
+      "last_used": "2026-12-05T07:00:50.660714",
       "notes": ""
     },
     {
@@ -37,7 +37,7 @@
       "category": "工具",
       "usage_count": 1,
       "success_rate": 1.0,
-      "last_used": "2026-12-03T07:00:47.866786",
+      "last_used": "2026-12-04T07:00:50.013975",
       "notes": ""
     },
     {
@@ -47,7 +47,7 @@
       "category": "工具",
       "usage_count": 1,
       "success_rate": 1.0,
-      "last_used": "2026-11-28T07:00:53.881190",
+      "last_used": "2026-12-05T07:00:50.660794",
       "notes": ""
     }
   ]
