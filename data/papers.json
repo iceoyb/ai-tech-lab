@@ -1,6 +1,19 @@
 {
   "papers": [
     {
+      "title": "EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture",
+      "summary": "EvEgoIMU：事件相机 + 惯性传感的自中心三维人体动作捕捉深度解析 一、背景与动机：为什么需要\"事件+惯性\"的自中心动捕？ 自中心（egocentric）...",
+      "tags": [
+        "架构",
+        "部署",
+        "开源",
+        "评估"
+      ],
+      "date": "2026-12-06",
+      "url": "2026-w49-paper.html",
+      "deep_url": "2026-w49-paper-deep.html"
+    },
+    {
       "title": "Tokenisation is not in APX",
       "summary": "深度论文评述：Tokenisation is not in APX 在算法复杂性理论与字符串压缩的交叉领域，一个长期被默认接受的经验性论断是：最优分词（toke...",
       "tags": [
