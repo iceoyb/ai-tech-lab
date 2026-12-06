@@ -27,7 +27,7 @@
       "category": "框架",
       "usage_count": 1,
       "success_rate": 1.0,
-      "last_used": "2026-12-03T07:00:47.866862",
+      "last_used": "2026-12-06T07:00:51.394570",
       "notes": ""
     },
     {
@@ -46,8 +46,8 @@
       "description": "本地LLM运行工具",
       "category": "工具",
       "usage_count": 1,
-      "success_rate": 1.0,
-      "last_used": "2026-12-05T07:00:50.660794",
+      "success_rate": 0.0,
+      "last_used": "2026-12-06T07:00:51.394725",
       "notes": ""
     }
   ]
