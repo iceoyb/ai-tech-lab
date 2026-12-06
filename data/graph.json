@@ -1,14 +1,14 @@
 {
   "stats": {
-    "total_nodes": 573,
-    "total_edges": 3278,
+    "total_nodes": 574,
+    "total_edges": 3283,
     "categories": {
       "学术": 5,
       "工具": 74,
       "工程": 94,
       "应用": 29,
       "未分类": 5,
-      "架构": 162,
+      "架构": 163,
       "测试": 1,
       "理论": 49,
       "算法": 52,
@@ -16,6 +16,20 @@
     }
   },
   "nodes": [
+    {
+      "id": "9180a0045ec2",
+      "title": "EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture",
+      "category": "架构",
+      "tags": [
+        "部署",
+        "开源",
+        "评估",
+        "代码"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-05T21:02:42.846032"
+    },
     {
       "id": "bd58e6841cd0",
       "title": "What the Judge Sees Decides What It Measures: Checking Training Labels with LLM Judges on Verifiable Financial QA",
@@ -27149,6 +27163,36 @@
       "target": "30bbe9cb3b17",
       "relation": "similar",
       "weight": 0.8
+    },
+    {
+      "source": "9180a0045ec2",
+      "target": "58c7736565bf",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "9180a0045ec2",
+      "target": "a9e9adcbd969",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "9180a0045ec2",
+      "target": "137116ccf392",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "9180a0045ec2",
+      "target": "0b8224ef0636",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "9180a0045ec2",
+      "target": "1bb0decd6dd3",
+      "relation": "similar",
+      "weight": 0.9
     }
   ]
 }
