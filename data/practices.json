@@ -1,6 +1,18 @@
 {
   "practices": [
     {
+      "title": "EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture",
+      "summary": "EvEgoIMU：事件相机驱动的第一人称惯性3D人体动作捕捉工程实践 第一人称（Egocentric）人体动作捕捉在AR/VR交互、远程协作、运动分析等场景中需...",
+      "tags": [
+        "架构",
+        "部署",
+        "开源",
+        "评估"
+      ],
+      "date": "2026-12-06",
+      "url": "2026-w49-practice.html"
+    },
+    {
       "title": "Attack Policy Selection can Mislead Monitor Evaluators",
       "summary": "攻击策略选择如何误导监控评估器：LLM Agent 安全工程中的隐蔽失效模式 在 LLM Agent 的部署实践中，监控评估器（Monitor Evaluato...",
       "tags": [
