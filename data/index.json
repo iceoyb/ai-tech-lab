@@ -4,25 +4,25 @@
   "updates": [
     {
       "type": "paper",
+      "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
+      "summary": "算法 · ⭐⭐⭐",
+      "date": "2026-12-06",
+      "category": "算法",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
+      "title": "🔧 mvanhorn/last30days-skill",
+      "summary": "工具 · ⭐⭐",
+      "date": "2026-12-06",
+      "category": "工具",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
       "title": "EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture",
       "summary": "架构 · ⭐⭐⭐",
       "date": "2026-12-05",
-      "category": "架构",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "What the Judge Sees Decides What It Measures: Checking Training Labels with LLM Judges on Verifiable Financial QA",
-      "summary": "架构 · ⭐⭐⭐",
-      "date": "2026-12-03",
-      "category": "架构",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents",
-      "summary": "架构 · ⭐⭐⭐",
-      "date": "2026-12-03",
       "category": "架构",
       "url": "graph.html"
     },
@@ -51,5 +51,5 @@
       "url": "weekly/"
     }
   ],
-  "latest_date": "2026-12-05"
+  "latest_date": "2026-12-06"
 }
