@@ -1,21 +1,46 @@
 {
   "stats": {
-    "total_nodes": 574,
-    "total_edges": 3283,
+    "total_nodes": 576,
+    "total_edges": 3293,
     "categories": {
       "学术": 5,
-      "工具": 74,
+      "工具": 75,
       "工程": 94,
       "应用": 29,
       "未分类": 5,
       "架构": 163,
       "测试": 1,
       "理论": 49,
-      "算法": 52,
+      "算法": 53,
       "趋势": 102
     }
   },
   "nodes": [
+    {
+      "id": "55705b1f55c6",
+      "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
+      "category": "算法",
+      "tags": [
+        "RAG",
+        "推理",
+        "训练",
+        "开源"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-06T21:02:57.628562"
+    },
+    {
+      "id": "bf442e4538f9",
+      "title": "🔧 mvanhorn/last30days-skill",
+      "category": "工具",
+      "tags": [
+        "Agent"
+      ],
+      "depth": 2,
+      "mastery": 0.0,
+      "created_at": "2026-12-06T12:02:19.391660"
+    },
     {
       "id": "9180a0045ec2",
       "title": "EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture",
@@ -27193,6 +27218,66 @@
       "target": "1bb0decd6dd3",
       "relation": "similar",
       "weight": 0.9
+    },
+    {
+      "source": "bf442e4538f9",
+      "target": "7c83f62c1464",
+      "relation": "similar",
+      "weight": 0.5
+    },
+    {
+      "source": "bf442e4538f9",
+      "target": "ef41a7da29b5",
+      "relation": "similar",
+      "weight": 0.5
+    },
+    {
+      "source": "bf442e4538f9",
+      "target": "382f6a1d94b1",
+      "relation": "similar",
+      "weight": 0.5
+    },
+    {
+      "source": "bf442e4538f9",
+      "target": "32f44381ff4c",
+      "relation": "similar",
+      "weight": 0.5
+    },
+    {
+      "source": "55705b1f55c6",
+      "target": "7f47523e8367",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "55705b1f55c6",
+      "target": "98d75733915b",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "55705b1f55c6",
+      "target": "d49840ffffcb",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "55705b1f55c6",
+      "target": "2007fb053d73",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "55705b1f55c6",
+      "target": "3ac3752ed9cd",
+      "relation": "similar",
+      "weight": 0.9
+    },
+    {
+      "source": "7f47523e8367",
+      "target": "55705b1f55c6",
+      "relation": "similar",
+      "weight": 1.2
     }
   ]
 }
