@@ -1,10 +1,10 @@
 {
   "stats": {
-    "total_nodes": 576,
-    "total_edges": 3293,
+    "total_nodes": 577,
+    "total_edges": 3298,
     "categories": {
       "学术": 5,
-      "工具": 75,
+      "工具": 76,
       "工程": 94,
       "应用": 29,
       "未分类": 5,
@@ -16,6 +16,21 @@
     }
   },
   "nodes": [
+    {
+      "id": "84e6ead98aeb",
+      "title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
+      "category": "工具",
+      "tags": [
+        "推理",
+        "安全",
+        "隐私",
+        "开源",
+        "评估"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-08T08:02:32.089580"
+    },
     {
       "id": "55705b1f55c6",
       "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
@@ -27278,6 +27293,36 @@
       "target": "55705b1f55c6",
       "relation": "similar",
       "weight": 1.2
+    },
+    {
+      "source": "84e6ead98aeb",
+      "target": "1bb0decd6dd3",
+      "relation": "similar",
+      "weight": 0.9
+    },
+    {
+      "source": "84e6ead98aeb",
+      "target": "3ac3752ed9cd",
+      "relation": "similar",
+      "weight": 0.9
+    },
+    {
+      "source": "84e6ead98aeb",
+      "target": "f69b082ac17f",
+      "relation": "similar",
+      "weight": 0.9
+    },
+    {
+      "source": "84e6ead98aeb",
+      "target": "aed7f6c57da2",
+      "relation": "similar",
+      "weight": 0.9
+    },
+    {
+      "source": "84e6ead98aeb",
+      "target": "29aa68991954",
+      "relation": "similar",
+      "weight": 0.9
     }
   ]
 }
