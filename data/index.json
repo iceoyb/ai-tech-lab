@@ -4,6 +4,14 @@
   "updates": [
     {
       "type": "paper",
+      "title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
+      "summary": "工具 · ⭐⭐⭐",
+      "date": "2026-12-08",
+      "category": "工具",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
       "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
       "summary": "算法 · ⭐⭐⭐",
       "date": "2026-12-06",
@@ -16,14 +24,6 @@
       "summary": "工具 · ⭐⭐",
       "date": "2026-12-06",
       "category": "工具",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture",
-      "summary": "架构 · ⭐⭐⭐",
-      "date": "2026-12-05",
-      "category": "架构",
       "url": "graph.html"
     },
     {
@@ -51,5 +51,5 @@
       "url": "weekly/"
     }
   ],
-  "latest_date": "2026-12-06"
+  "latest_date": "2026-12-08"
 }
