@@ -1,14 +1,14 @@
 {
   "stats": {
-    "total_nodes": 577,
-    "total_edges": 3298,
+    "total_nodes": 579,
+    "total_edges": 3304,
     "categories": {
       "学术": 5,
       "工具": 76,
       "工程": 94,
       "应用": 29,
-      "未分类": 5,
-      "架构": 163,
+      "未分类": 6,
+      "架构": 164,
       "测试": 1,
       "理论": 49,
       "算法": 53,
@@ -16,6 +16,32 @@
     }
   },
   "nodes": [
+    {
+      "id": "96dc54e49d24",
+      "title": "MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding",
+      "category": "架构",
+      "tags": [
+        "Agent",
+        "LLM",
+        "推理",
+        "训练",
+        "部署"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-09T08:02:32.154303"
+    },
+    {
+      "id": "7f06ed553f36",
+      "title": "EVATalk: Accurate and Diverse Speech-driven 3D Facial Animation Synthesis with Empirical Variational Autoencoders",
+      "category": "未分类",
+      "tags": [
+        "AI前沿"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-08T21:02:46.958876"
+    },
     {
       "id": "84e6ead98aeb",
       "title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
@@ -27323,6 +27349,42 @@
       "target": "29aa68991954",
       "relation": "similar",
       "weight": 0.9
+    },
+    {
+      "source": "208a5d1da460",
+      "target": "84e6ead98aeb",
+      "relation": "similar",
+      "weight": 0.5
+    },
+    {
+      "source": "96dc54e49d24",
+      "target": "214ee5ba46f6",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "96dc54e49d24",
+      "target": "b327ca780ffd",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "96dc54e49d24",
+      "target": "8f27f476f519",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "96dc54e49d24",
+      "target": "5c46da6ec9d4",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "96dc54e49d24",
+      "target": "c342800732ed",
+      "relation": "similar",
+      "weight": 1.2
     }
   ]
 }
