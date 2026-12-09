@@ -4,25 +4,25 @@
   "updates": [
     {
       "type": "paper",
+      "title": "MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding",
+      "summary": "架构 · ⭐⭐⭐",
+      "date": "2026-12-09",
+      "category": "架构",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
+      "title": "EVATalk: Accurate and Diverse Speech-driven 3D Facial Animation Synthesis with Empirical Variational Autoencoders",
+      "summary": "未分类 · ⭐⭐⭐",
+      "date": "2026-12-08",
+      "category": "未分类",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
       "title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
       "summary": "工具 · ⭐⭐⭐",
       "date": "2026-12-08",
-      "category": "工具",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
-      "summary": "算法 · ⭐⭐⭐",
-      "date": "2026-12-06",
-      "category": "算法",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "🔧 mvanhorn/last30days-skill",
-      "summary": "工具 · ⭐⭐",
-      "date": "2026-12-06",
       "category": "工具",
       "url": "graph.html"
     },
@@ -51,5 +51,5 @@
       "url": "weekly/"
     }
   ],
-  "latest_date": "2026-12-08"
+  "latest_date": "2026-12-09"
 }
