@@ -4,26 +4,26 @@
   "updates": [
     {
       "type": "paper",
-      "title": "MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding",
+      "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
       "summary": "架构 · ⭐⭐⭐",
-      "date": "2026-12-09",
+      "date": "2026-12-16",
       "category": "架构",
       "url": "graph.html"
     },
     {
       "type": "paper",
-      "title": "EVATalk: Accurate and Diverse Speech-driven 3D Facial Animation Synthesis with Empirical Variational Autoencoders",
-      "summary": "未分类 · ⭐⭐⭐",
-      "date": "2026-12-08",
-      "category": "未分类",
+      "title": "Are Correct Causal Answers Decodable Even When Model Behavior Is Weak?",
+      "summary": "工程 · ⭐⭐⭐",
+      "date": "2026-12-09",
+      "category": "工程",
       "url": "graph.html"
     },
     {
       "type": "paper",
-      "title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
-      "summary": "工具 · ⭐⭐⭐",
-      "date": "2026-12-08",
-      "category": "工具",
+      "title": "MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding",
+      "summary": "架构 · ⭐⭐⭐",
+      "date": "2026-12-09",
+      "category": "架构",
       "url": "graph.html"
     },
     {
@@ -51,5 +51,5 @@
       "url": "weekly/"
     }
   ],
-  "latest_date": "2026-12-09"
+  "latest_date": "2026-12-16"
 }
