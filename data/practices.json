@@ -1,6 +1,18 @@
 {
   "practices": [
     {
+      "title": "Are Correct Causal Answers Decodable Even When Model Behavior Is Weak?",
+      "summary": "BackgroundBest practice content for Are Correct Causal Answers Decodable Even Wh...",
+      "tags": [
+        "工程",
+        "LLM",
+        "训练",
+        "评估"
+      ],
+      "date": "2026-12-13",
+      "url": "2026-w50-practice.html"
+    },
+    {
       "title": "EvEgoIMU: Event-based Egocentric-Inertial 3D Human Motion Capture",
       "summary": "EvEgoIMU：事件相机驱动的第一人称惯性3D人体动作捕捉工程实践 第一人称（Egocentric）人体动作捕捉在AR/VR交互、远程协作、运动分析等场景中需...",
       "tags": [
