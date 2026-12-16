@@ -1,14 +1,14 @@
 {
   "stats": {
-    "total_nodes": 579,
-    "total_edges": 3304,
+    "total_nodes": 581,
+    "total_edges": 3318,
     "categories": {
       "学术": 5,
       "工具": 76,
-      "工程": 94,
+      "工程": 95,
       "应用": 29,
       "未分类": 6,
-      "架构": 164,
+      "架构": 165,
       "测试": 1,
       "理论": 49,
       "算法": 53,
@@ -16,6 +16,32 @@
     }
   },
   "nodes": [
+    {
+      "id": "dac6a6743dbb",
+      "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+      "category": "架构",
+      "tags": [
+        "Agent",
+        "训练",
+        "代码"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-16T08:02:00.279450"
+    },
+    {
+      "id": "ef7ffff3cb0b",
+      "title": "Are Correct Causal Answers Decodable Even When Model Behavior Is Weak?",
+      "category": "工程",
+      "tags": [
+        "LLM",
+        "训练",
+        "评估"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-09T21:02:20.795444"
+    },
     {
       "id": "96dc54e49d24",
       "title": "MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding",
@@ -27385,6 +27411,90 @@
       "target": "c342800732ed",
       "relation": "similar",
       "weight": 1.2
+    },
+    {
+      "source": "c5c793263230",
+      "target": "96dc54e49d24",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "214ee5ba46f6",
+      "target": "96dc54e49d24",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "30bbe9cb3b17",
+      "target": "96dc54e49d24",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "6e8f762d5209",
+      "target": "96dc54e49d24",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "ef7ffff3cb0b",
+      "target": "913aa6e22230",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "ef7ffff3cb0b",
+      "target": "3b877ed7e9bd",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "ef7ffff3cb0b",
+      "target": "5c46da6ec9d4",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "ef7ffff3cb0b",
+      "target": "3853583d9b46",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "ef7ffff3cb0b",
+      "target": "5d37f6312c18",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "dac6a6743dbb",
+      "target": "a9e9adcbd969",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "dac6a6743dbb",
+      "target": "8a5b8e245ff9",
+      "relation": "similar",
+      "weight": 0.9
+    },
+    {
+      "source": "dac6a6743dbb",
+      "target": "7f47523e8367",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "dac6a6743dbb",
+      "target": "a8d020178d61",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "dac6a6743dbb",
+      "target": "9af1d14c3416",
+      "relation": "similar",
+      "weight": 0.8
     }
   ]
 }
