@@ -1,14 +1,14 @@
 {
   "stats": {
-    "total_nodes": 581,
-    "total_edges": 3318,
+    "total_nodes": 583,
+    "total_edges": 3329,
     "categories": {
       "学术": 5,
-      "工具": 76,
+      "工具": 77,
       "工程": 95,
       "应用": 29,
       "未分类": 6,
-      "架构": 165,
+      "架构": 166,
       "测试": 1,
       "理论": 49,
       "算法": 53,
@@ -16,6 +16,31 @@
     }
   },
   "nodes": [
+    {
+      "id": "d68a8962983d",
+      "title": "The Case for Machine Cognition",
+      "category": "工具",
+      "tags": [
+        "AI前沿"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-17T08:02:35.891414"
+    },
+    {
+      "id": "60bea1acabf4",
+      "title": "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
+      "category": "架构",
+      "tags": [
+        "Agent",
+        "多模态",
+        "视觉",
+        "机器人"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-16T21:02:18.243533"
+    },
     {
       "id": "dac6a6743dbb",
       "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
@@ -27495,6 +27520,72 @@
       "target": "9af1d14c3416",
       "relation": "similar",
       "weight": 0.8
+    },
+    {
+      "source": "f4221b6d8358",
+      "target": "dac6a6743dbb",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "60bea1acabf4",
+      "target": "fbca7c1eac6d",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "60bea1acabf4",
+      "target": "0767da48c7c2",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "60bea1acabf4",
+      "target": "ff43ec4420d1",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "60bea1acabf4",
+      "target": "1c35733146af",
+      "relation": "similar",
+      "weight": 0.9
+    },
+    {
+      "source": "60bea1acabf4",
+      "target": "427525240d0e",
+      "relation": "similar",
+      "weight": 0.9
+    },
+    {
+      "source": "d68a8962983d",
+      "target": "6518672474c6",
+      "relation": "similar",
+      "weight": 0.5
+    },
+    {
+      "source": "d68a8962983d",
+      "target": "cca3916e24bf",
+      "relation": "similar",
+      "weight": 0.5
+    },
+    {
+      "source": "d68a8962983d",
+      "target": "c43d2866d5fb",
+      "relation": "similar",
+      "weight": 0.5
+    },
+    {
+      "source": "d68a8962983d",
+      "target": "84ddee2d5107",
+      "relation": "similar",
+      "weight": 0.5
+    },
+    {
+      "source": "d68a8962983d",
+      "target": "65814ee07e6f",
+      "relation": "similar",
+      "weight": 0.5
     }
   ]
 }
