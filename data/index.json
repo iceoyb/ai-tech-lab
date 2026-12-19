@@ -4,6 +4,14 @@
   "updates": [
     {
       "type": "paper",
+      "title": "Joint Discrete Diffusion",
+      "summary": "算法 · ⭐⭐⭐",
+      "date": "2026-12-19",
+      "category": "算法",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
       "title": "The Case for Machine Cognition",
       "summary": "工具 · ⭐⭐⭐",
       "date": "2026-12-17",
@@ -13,14 +21,6 @@
     {
       "type": "paper",
       "title": "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
-      "summary": "架构 · ⭐⭐⭐",
-      "date": "2026-12-16",
-      "category": "架构",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
       "summary": "架构 · ⭐⭐⭐",
       "date": "2026-12-16",
       "category": "架构",
@@ -51,5 +51,5 @@
       "url": "weekly/"
     }
   ],
-  "latest_date": "2026-12-17"
+  "latest_date": "2026-12-19"
 }
