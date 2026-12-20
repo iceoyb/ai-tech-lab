@@ -1,6 +1,18 @@
 {
   "practices": [
     {
+      "title": "Joint Discrete Diffusion",
+      "summary": "联合离散扩散：面向 LLM 训练与推理的工程实践 离散扩散模型（Discrete Diffusion）在文本生成任务中已经展现出与自回归（AR）模型不同的并行解...",
+      "tags": [
+        "算法",
+        "LLM",
+        "训练",
+        "评估"
+      ],
+      "date": "2026-12-20",
+      "url": "2026-w51-practice.html"
+    },
+    {
       "title": "Are Correct Causal Answers Decodable Even When Model Behavior Is Weak?",
       "summary": "BackgroundBest practice content for Are Correct Causal Answers Decodable Even Wh...",
       "tags": [
