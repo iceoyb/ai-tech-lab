@@ -1,21 +1,45 @@
 {
   "stats": {
-    "total_nodes": 584,
-    "total_edges": 3334,
+    "total_nodes": 586,
+    "total_edges": 3344,
     "categories": {
       "学术": 5,
       "工具": 77,
-      "工程": 95,
+      "工程": 96,
       "应用": 29,
       "未分类": 6,
       "架构": 166,
       "测试": 1,
       "理论": 49,
       "算法": 54,
-      "趋势": 102
+      "趋势": 103
     }
   },
   "nodes": [
+    {
+      "id": "ed2f0d217d76",
+      "title": "Signals and Limits of Black-Box Text Watermark Detection",
+      "category": "工程",
+      "tags": [
+        "LLM",
+        "视觉"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-23T08:01:52.379744"
+    },
+    {
+      "id": "13e5789d6f84",
+      "title": "How will AI power the metaverse?",
+      "category": "趋势",
+      "tags": [
+        "视觉",
+        "代码"
+      ],
+      "depth": 2,
+      "mastery": 0.0,
+      "created_at": "2026-12-22T12:01:50.927089"
+    },
     {
       "id": "39f41c09635c",
       "title": "Joint Discrete Diffusion",
@@ -27630,6 +27654,66 @@
       "target": "d1b966bd5daf",
       "relation": "similar",
       "weight": 1.1
+    },
+    {
+      "source": "13e5789d6f84",
+      "target": "9f8ff109e56a",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "13e5789d6f84",
+      "target": "42476be9d816",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "13e5789d6f84",
+      "target": "e68d81b7e9cc",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "13e5789d6f84",
+      "target": "ad2ac73b5210",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "13e5789d6f84",
+      "target": "2766e923d831",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "ed2f0d217d76",
+      "target": "609f78a5cf88",
+      "relation": "similar",
+      "weight": 0.6
+    },
+    {
+      "source": "ed2f0d217d76",
+      "target": "fbca7c1eac6d",
+      "relation": "similar",
+      "weight": 0.6
+    },
+    {
+      "source": "ed2f0d217d76",
+      "target": "8aea9445f3c3",
+      "relation": "similar",
+      "weight": 0.6
+    },
+    {
+      "source": "ed2f0d217d76",
+      "target": "1779d3e937ad",
+      "relation": "similar",
+      "weight": 0.6
+    },
+    {
+      "source": "ed2f0d217d76",
+      "target": "e16d837ee916",
+      "relation": "similar",
+      "weight": 0.6
     }
   ]
 }
