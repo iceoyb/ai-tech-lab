@@ -1,12 +1,12 @@
 {
   "stats": {
-    "total_nodes": 586,
-    "total_edges": 3344,
+    "total_nodes": 587,
+    "total_edges": 3350,
     "categories": {
       "学术": 5,
       "工具": 77,
       "工程": 96,
-      "应用": 29,
+      "应用": 30,
       "未分类": 6,
       "架构": 166,
       "测试": 1,
@@ -16,6 +16,21 @@
     }
   },
   "nodes": [
+    {
+      "id": "85d11145bd5c",
+      "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+      "category": "应用",
+      "tags": [
+        "LLM",
+        "多模态",
+        "开源",
+        "评估",
+        "视觉"
+      ],
+      "depth": 2,
+      "mastery": 0.0,
+      "created_at": "2026-12-23T12:01:42.168768"
+    },
     {
       "id": "ed2f0d217d76",
       "title": "Signals and Limits of Black-Box Text Watermark Detection",
@@ -27714,6 +27729,42 @@
       "target": "e16d837ee916",
       "relation": "similar",
       "weight": 0.6
+    },
+    {
+      "source": "85d11145bd5c",
+      "target": "1779d3e937ad",
+      "relation": "similar",
+      "weight": 1.5
+    },
+    {
+      "source": "85d11145bd5c",
+      "target": "2511691455db",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "85d11145bd5c",
+      "target": "fbca7c1eac6d",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "85d11145bd5c",
+      "target": "bf0a00c296d3",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "85d11145bd5c",
+      "target": "22e4f9c5ac4c",
+      "relation": "similar",
+      "weight": 0.9
+    },
+    {
+      "source": "2511691455db",
+      "target": "85d11145bd5c",
+      "relation": "similar",
+      "weight": 1.4
     }
   ]
 }
