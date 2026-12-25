@@ -4,6 +4,14 @@
   "updates": [
     {
       "type": "paper",
+      "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
+      "summary": "架构 · ⭐⭐⭐",
+      "date": "2026-12-24",
+      "category": "架构",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
       "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
       "summary": "应用 · ⭐⭐",
       "date": "2026-12-23",
@@ -16,14 +24,6 @@
       "summary": "工程 · ⭐⭐⭐",
       "date": "2026-12-23",
       "category": "工程",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "How will AI power the metaverse?",
-      "summary": "趋势 · ⭐⭐",
-      "date": "2026-12-22",
-      "category": "趋势",
       "url": "graph.html"
     },
     {
@@ -51,5 +51,5 @@
       "url": "weekly/"
     }
   ],
-  "latest_date": "2026-12-23"
+  "latest_date": "2026-12-24"
 }
