@@ -4,26 +4,26 @@
   "updates": [
     {
       "type": "paper",
+      "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+      "summary": "算法 · ⭐⭐⭐",
+      "date": "2026-12-26",
+      "category": "算法",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
+      "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "summary": "工程 · ⭐⭐⭐",
+      "date": "2026-12-25",
+      "category": "工程",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
       "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
       "summary": "架构 · ⭐⭐⭐",
       "date": "2026-12-24",
       "category": "架构",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
-      "summary": "应用 · ⭐⭐",
-      "date": "2026-12-23",
-      "category": "应用",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "Signals and Limits of Black-Box Text Watermark Detection",
-      "summary": "工程 · ⭐⭐⭐",
-      "date": "2026-12-23",
-      "category": "工程",
       "url": "graph.html"
     },
     {
@@ -51,5 +51,5 @@
       "url": "weekly/"
     }
   ],
-  "latest_date": "2026-12-24"
+  "latest_date": "2026-12-26"
 }
