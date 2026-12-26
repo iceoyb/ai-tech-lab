@@ -1,21 +1,48 @@
 {
   "stats": {
-    "total_nodes": 588,
-    "total_edges": 3355,
+    "total_nodes": 590,
+    "total_edges": 3369,
     "categories": {
       "学术": 5,
       "工具": 77,
-      "工程": 96,
+      "工程": 97,
       "应用": 30,
       "未分类": 6,
       "架构": 167,
       "测试": 1,
       "理论": 49,
-      "算法": 54,
+      "算法": 55,
       "趋势": 103
     }
   },
   "nodes": [
+    {
+      "id": "05c8e35c8c52",
+      "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+      "category": "算法",
+      "tags": [
+        "训练",
+        "视觉"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-26T08:02:17.088644"
+    },
+    {
+      "id": "20ff5394ad2b",
+      "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "category": "工程",
+      "tags": [
+        "多模态",
+        "推理",
+        "训练",
+        "开源",
+        "评估"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-25T21:02:14.492001"
+    },
     {
       "id": "1539bcfa4f5b",
       "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
@@ -27806,6 +27833,90 @@
       "target": "a8d020178d61",
       "relation": "similar",
       "weight": 0.5
+    },
+    {
+      "source": "20ff5394ad2b",
+      "target": "913aa6e22230",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "20ff5394ad2b",
+      "target": "cdb3a2d9959f",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "20ff5394ad2b",
+      "target": "5d37f6312c18",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "20ff5394ad2b",
+      "target": "22e4f9c5ac4c",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "20ff5394ad2b",
+      "target": "2511691455db",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "66534be5ca4a",
+      "target": "20ff5394ad2b",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "22e4f9c5ac4c",
+      "target": "20ff5394ad2b",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "913aa6e22230",
+      "target": "20ff5394ad2b",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "cdb3a2d9959f",
+      "target": "20ff5394ad2b",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "05c8e35c8c52",
+      "target": "cb1f8abb8c0c",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "05c8e35c8c52",
+      "target": "b5b0edce3141",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "05c8e35c8c52",
+      "target": "1c35733146af",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "05c8e35c8c52",
+      "target": "28d42c2b2e24",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "05c8e35c8c52",
+      "target": "bd8d449798b4",
+      "relation": "similar",
+      "weight": 0.8
     }
   ]
 }
