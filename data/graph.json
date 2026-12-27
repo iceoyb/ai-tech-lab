@@ -1,12 +1,12 @@
 {
   "stats": {
-    "total_nodes": 590,
-    "total_edges": 3369,
+    "total_nodes": 592,
+    "total_edges": 3379,
     "categories": {
       "学术": 5,
       "工具": 77,
-      "工程": 97,
-      "应用": 30,
+      "工程": 98,
+      "应用": 31,
       "未分类": 6,
       "架构": 167,
       "测试": 1,
@@ -16,6 +16,36 @@
     }
   },
   "nodes": [
+    {
+      "id": "87260dd91b29",
+      "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "category": "应用",
+      "tags": [
+        "LLM",
+        "多模态",
+        "推理",
+        "评估",
+        "视觉"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-27T08:02:16.785726"
+    },
+    {
+      "id": "930cc47ae9cd",
+      "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
+      "category": "工程",
+      "tags": [
+        "LLM",
+        "RAG",
+        "推理",
+        "训练",
+        "评估"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-26T21:02:15.802174"
+    },
     {
       "id": "05c8e35c8c52",
       "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
@@ -27917,6 +27947,66 @@
       "target": "bd8d449798b4",
       "relation": "similar",
       "weight": 0.8
+    },
+    {
+      "source": "930cc47ae9cd",
+      "target": "3b877ed7e9bd",
+      "relation": "similar",
+      "weight": 1.7
+    },
+    {
+      "source": "930cc47ae9cd",
+      "target": "98d75733915b",
+      "relation": "similar",
+      "weight": 1.5
+    },
+    {
+      "source": "930cc47ae9cd",
+      "target": "6d95b1e9eeb2",
+      "relation": "similar",
+      "weight": 1.5
+    },
+    {
+      "source": "930cc47ae9cd",
+      "target": "2007fb053d73",
+      "relation": "similar",
+      "weight": 1.5
+    },
+    {
+      "source": "930cc47ae9cd",
+      "target": "262741ad709c",
+      "relation": "similar",
+      "weight": 1.5
+    },
+    {
+      "source": "87260dd91b29",
+      "target": "bf0a00c296d3",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "87260dd91b29",
+      "target": "85d11145bd5c",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "87260dd91b29",
+      "target": "913aa6e22230",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "87260dd91b29",
+      "target": "fbca7c1eac6d",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "87260dd91b29",
+      "target": "1779d3e937ad",
+      "relation": "similar",
+      "weight": 1.2
     }
   ]
 }
