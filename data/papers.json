@@ -1,6 +1,18 @@
 {
   "papers": [
     {
+      "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+      "summary": "背景与动机 交互式世界模型（Interactive World Models）是近年来生成式 AI 与具身智能交叉领域最受关注的方向之一：给定当前观测帧、动作指...",
+      "tags": [
+        "算法",
+        "训练",
+        "视觉"
+      ],
+      "date": "2026-12-27",
+      "url": "2026-w52-paper.html",
+      "deep_url": "2026-w52-paper-deep.html"
+    },
+    {
       "title": "Joint Discrete Diffusion",
       "summary": "背景与动机：离散扩散模型为何需要“联合”视角 离散扩散模型（Discrete Diffusion Models）近年来在文本生成、蛋白质序列设计、图结构生成等离...",
       "tags": [
