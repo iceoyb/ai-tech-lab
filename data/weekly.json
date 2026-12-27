@@ -1,6 +1,17 @@
 {
   "reports": [
     {
+      "week": 52,
+      "year": 2026,
+      "period": "2026-12-20 ~ 2026-12-27",
+      "summary": "新增 8 个知识节点，0 条洞察",
+      "new_nodes": 8,
+      "new_tools": 5,
+      "new_insights": 0,
+      "date": "2026-12-27",
+      "url": "2026-w52.html"
+    },
+    {
       "week": 51,
       "year": 2026,
       "period": "2026-12-13 ~ 2026-12-20",
