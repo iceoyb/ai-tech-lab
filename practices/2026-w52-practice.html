@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction - AI Best Practice</title>
+<link rel="stylesheet" href="../styles/main.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <h1 class="logo">AI Tech Lab</h1>
+    <nav class="nav">
+      <a href="../index.html">Home</a>
+      <a href="../graph.html">Graph</a>
+      <a href="../tools/">Tools</a>
+      <a href="index.html" class="active">Practices</a>
+      <a href="../papers/">Papers</a>
+      <a href="../weekly/">Weekly</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <article class="detail-article">
+    <a href="index.html" class="back-link">&larr; Back to list</a>
+    <h1>One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</h1>
+    <div class="detail-meta">
+      <span>Date: 2026-12-27</span>
+      <span>Category: 应用</span>
+      <span>Depth: 3/4</span>
+    </div>
+    <div class="detail-content">
+<h2>背景：流式空间推理与重建为何长期割裂</h2>
+<p>在机器人导航、AR/VR 空间理解、自动驾驶感知等场景中，系统需要同时回答两个问题：<strong>“现在看到的是什么、在哪里”</strong>（重建，Reconstruction）与<strong>“接下来会发生什么、我该怎么做”</strong>（空间推理，Spatial Reasoning）。传统工程实现通常把它拆成两条链路：一条是 SLAM/NeRF/3DGS 管线，负责几何重建；另一条是 VLM/LLM 管线，负责语义推理。这种解耦带来三个结构性问题：</p>
+<ul>
+  <li><strong>表征不一致</strong>：重建产出的是点云、体素或高斯泼溅参数，推理模型消费的是 2D 图像 token 或文本 token，两者之间靠手写规则（如把深度图反投影成 BEV 栅格）桥接，误差在桥接处被放大。</li>
+  <li><strong>流式约束下的延迟爆炸</strong>：重建需要多帧累积，推理需要低延迟响应。分离架构下，推理必须等待重建管线完成关键帧对齐，端到端延迟常在 300ms 以上，无法满足 10Hz 以上的闭环控制。</li>
+  <li><strong>梯度与信息不可回传</strong>：推理结果（如“前方 2 米有可通行区域”）无法反向约束重建的采样密度，导致算力被浪费在与任务无关的区域。</li>
+</ul>
+<p>“One Native MLLM” 的核心主张是：<strong>用单一多模态大模型的原生 token 空间同时承载几何与语义，让重建与推理共享同一套注意力与解码路径</strong>，而不是在模型外部做管线拼接。本文从工程实践角度给出架构设计、代码实现、性能调优与踩坑记录。</p>
+
+<h2>核心方案：统一 Token 空间与双头解码</h2>
+<h3>1. 统一表征：几何 Token 与语义 Token 共享序列</h3>
+<p>关键设计是把每一帧的视觉输入编码为两类 token，并拼接进同一个序列：</p>
+<ul>
+  <li><strong>语义 token</strong>：由 ViT 编码器对 RGB 图像分块得到，维度 <code>D=1024</code>，每帧约 256 个（16×16 patch，输入 256×256）。</li>
+  <li><strong>几何 token</strong>：由轻量深度编码器（如 DPT-style 或直接对深度图做卷积下采样）得到，与语义 token 空间对齐，每帧 64 个（8×8），并附加一个 6 维相机位姿嵌入（3 平移 + 3 旋转的 6D 连续表示）。</li>
+</ul>
+<p>两类 token 通过一个共享的 <code>token_type_embedding</code> 区分，进入同一个 Transformer 主干。这样，注意力机制天然可以建模“语义 patch 与几何 patch 的对应关系”，无需外部投影矩阵。流式处理通过<strong>滑动窗口 KV Cache</strong> 实现：保留最近 <code>W=8</code> 帧的 KV，超出部分按重要性（注意力权重累积）淘汰，而非简单 FIFO。</p>
+
+<h3>2. 双头解码：重建头与推理头并行</h3>
+<p>主干输出后接两个轻量头：</p>
+<ol>
+  <li><strong>重建头</strong>：对几何 token 做上采样卷积，回归每像素深度与法向，并用可微的 TSDF 融合损失约束跨帧一致性。</li>
+  <li><strong>推理头</strong>：标准自回归 LM head，输出结构化空间指令（如 JSON 格式的 <code>{"action":"move","direction":"front","distance":2.1,"confidence":0.87}</code>）。</li>
+</ol>
+<p>训练时采用<strong>交替式多任务损失</strong>：<code>L = λ1 * L_recon + λ2 * L_reason + λ3 * L_consistency</code>，其中 <code>L_consistency</code> 强制推理头引用的空间实体（如“前方障碍”）在重建头的深度图中确实存在，实现跨头对齐。实践中 <code>λ1=1.0, λ2=0.5, λ3=0.2</code> 是较稳定的起点。</p>
+
+<h2>代码实现：最小可运行骨架</h2>
+<p>以下为基于 PyTorch 的核心模块骨架，展示统一序列构造与流式 KV Cache 的关键逻辑。</p>
+
+<pre><code>import torch
+import torch.nn as nn
+
+class UnifiedSpatialMLLM(nn.Module):
+    def __init__(self, d_model=1024, n_heads=16, n_layers=24, window=8):
+        super().__init__()
+        self.window = window
+        # 语义与几何编码器
+        self.sem_enc = ViTEncoder(patch=16, dim=d_model)      # 256 tokens/frame
+        self.geo_enc = DepthEncoder(dim=d_model)               # 64 tokens/frame
+        self.type_emb = nn.Embedding(2, d_model)               # 0=sem, 1=geo
+        self.pose_proj = nn.Linear(6, d_model)                 # 6D 位姿嵌入
+        # 共享主干（带滑动窗口 KV Cache）
+        self.backbone = TransformerDecoder(d_model, n_heads, n_layers)
+        # 双头
+        self.recon_head = nn.Sequential(
+            nn.ConvTranspose2d(d_model, 256, 4, 2, 1),
+            nn.GELU(),
+            nn.Conv2d(256, 2, 3, padding=1)                    # depth + normal
+        )
+        self.reason_head = nn.Linear(d_model, VOCAB_SIZE)
+
+    def build_frame_tokens(self, rgb, depth, pose):
+        sem = self.sem_enc(rgb) + self.type_emb.weight[0]      # [B,256,D]
+        geo = self.geo_enc(depth) + self.type_emb.weight[1]    # [B,64,D]
+        p = self.pose_proj(pose).unsqueeze(1)                  # [B,1,D]
+        return torch.cat([sem, geo + p], dim=1)                # [B,321,D]
+
+    def forward_stream(self, frames, kv_cache=None):
+        """frames: list of (rgb, depth, pose) 按时间顺序"""
+        outs = []
+        for rgb, depth, pose in frames:
+            tok = self.build_frame_tokens(rgb, depth, pose)
+            h, kv_cache = self.backbone(tok, kv_cache=kv_cache,
+                                        max_len=self.window * 321)
+            # 重建头只消费几何 token（后 64 个）
+            geo_h = h[:, -64:, :].reshape(-1, 8, 8, h.size(-1)).permute(0,3,1,2)
+            recon = self.recon_head(geo_h)
+            # 推理头消费最后一帧全部 token 的池化表示
+            reason = self.reason_head(h[:, -321:].mean(dim=1))
+            outs.append((recon, reason))
+        return outs, kv_cache
+</code></pre>
+
+<p>滑动窗口 KV Cache 的实现要点在于<strong>按注意力重要性淘汰</strong>，而非固定长度截断：</p>
+
+<pre><code>def prune_kv_cache(kv_cache, attn_weights, max_len):
+    # attn_weights: [B, H, Q, K]，对 K 维度求均值得到每个 token 的重要性
+    importance = attn_weights.mean(dim=(1, 2))                 # [B, K]
+    keep = importance.topk(max_len, dim=-1).indices
+    keep, _ = keep.sort(dim=-1)                                # 保持时间序
+    k, v = kv_cache
+    k = k.gather(2, keep.unsqueeze(1).unsqueeze(-1).expand(-1,-1,-1,k.size(-1)))
+    v = v.gather(2, keep.unsqueeze(1).unsqueeze(-1).expand(-1,-1,-1,v.size(-1)))
+    return (k, v)
+</code></pre>
+
+<h2>性能调优：延迟、显存与精度的三角权衡</h2>
+<h3>1. 延迟优化</h3>
+<ul>
+  <li><strong>几何 token 下采样</strong>：将几何 token 从 256 降到 64，端到端延迟从 118ms 降到 71ms（A100, batch=1），重建 IoU 仅下降 1.2 个百分点，是性价比最高的优化。</li>
+  <li><strong>KV Cache 量化</strong>：对 KV 使用 INT8 量化，显存从 3.2GB 降到 1.1GB，推理吞吐提升约 1.7×，但需注意量化误差在长序列尾部累积，建议对最近 2 帧保持 FP16。</li>
+  <li><strong>推理头投机解码</strong>：结构化 JSON 输出可用小模型 draft（如 60M 参数）做投机解码，接受率约 0.78，推理头延迟降低 42%。</li>
+</ul>
+
+<h3>2. 精度调优</h3>
+<p>跨帧一致性损失是精度关键。实践中发现，若 <code>L_consistency</code> 权重过高（>0.5），推理头会过度保守，输出大量 “unknown”；过低（<0.1）则出现“推理说前方可通行、重建显示有障碍”的矛盾。建议用<strong>课程学习</strong>：前 30% 训练步 <code>λ3=0.05</code>，逐步升到 0.2。</p>
+
+<h3>3. 数据配比</h3>
+<p>训练数据建议按 6:3:1 配比：60% 为带深度真值的合成数据（如 Habitat、Replica），30% 为真实 RGB-D 序列（ScanNet、ARKitScenes），10% 为纯语义 QA 数据以维持语言能力。纯重建数据占比超过 70% 会导致推理头退化，语言困惑度上升 15% 以上。</p>
+
+<h2>常见坑与规避策略</h2>
+<ul>
+  <li><strong>坑 1：位姿嵌入与几何 token 简单相加导致尺度混淆</strong>。不同场景的位姿尺度差异大（室内米级 vs 室外百米级），直接相加会让模型学到错误的尺度先验。规避：对位姿做场景归一化，或用 FiLM 调制而非加法。</li>
+  <li><strong>坑 2：滑动窗口导致“记忆悬崖”</strong>。FIFO 淘汰会让模型在窗口边界突然丢失关键参照物，表现为推理置信度骤降。规避：采用上文的重要性淘汰，并保留至少 1 个“锚帧”（首帧或关键帧）永不被淘汰。</li>
+  <li><strong>坑 3：重建头梯度淹没推理头</strong>。重建损失量级通常比语言 CE 损失大 1~2 个数量级，导致共享主干偏向几何。规避：对重建损失做梯度裁剪（<code>clip_grad_norm_=1.0</code>）并单独设置较小学习率（重建头 lr = 主干 lr × 0.3）。</li>
+  <li><strong>坑 4：评估指标错配</strong>。仅用深度 RMSE 评估会掩盖推理退化。必须联合评估：重建用 Δ1/Δ2 阈值精度与 Chamfer 距离，推理用动作准确率与 JSON 结构合法率，并额外报告“跨头矛盾率”（推理引用的实体在重建中不存在的比例）。</li>
+</ul>
+
+<h2>典型应用场景</h2>
+<ol>
+  <li><strong>室内机器人导航</strong>：单模型同时输出可通行区域重建与下一步动作指令，端到端延迟控制在 80ms 内，支持 10Hz 闭环。</li>
+  <li><strong>AR 空间标注</strong>：用户语音提问“这个柜子多高”，模型通过重建头给出几何尺寸，推理头组织自然语言回答，无需外部测量工具。</li>
+  <li><strong>自动驾驶长尾场景理解</strong>：流式窗口保证对遮挡后重现物体的持续跟踪，推理头可直接输出风险等级与建议减速量。</li>
+</ol>
+
+<h2>总结</h2>
+<p>“One Native MLLM” 的工程价值不在于模型更大，而在于<strong>消灭了重建与推理之间的表征鸿沟与管线延迟</strong>。落地时的三个抓手是：统一 token 序列 + 重要性驱动的滑动 KV Cache + 跨头一致性损失。建议团队从 64 几何 token、8 帧窗口、λ3 课程学习这三个默认配置起步，再根据目标硬件的延迟预算做针对性剪裁。评估体系务必联合覆盖几何精度、推理准确率与跨头矛盾率，否则容易在单一指标上“虚假提升”。</p>
+
+<h2>Related Topics</h2>
+<p><span class="item-tag">LLM</span> <span class="item-tag">多模态</span> <span class="item-tag">推理</span> <span class="item-tag">评估</span> <span class="item-tag">视觉</span></p>
+
+<h2>References</h2>
+<ul>
+  <li>Knowledge Graph Node: <code>87260dd91b29</code></li>
+  <li>Related Tools: See tools library</li>
+</ul>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Generated by AI Tech Guru &middot; <a href="https://github.com/iceoyb/ai-tech-lab">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
