@@ -1,6 +1,18 @@
 {
   "practices": [
     {
+      "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "summary": "背景：流式空间推理与重建为何长期割裂 在机器人导航、AR/VR 空间理解、自动驾驶感知等场景中，系统需要同时回答两个问题：“现在看到的是什么、在哪里”（重建，R...",
+      "tags": [
+        "应用",
+        "LLM",
+        "多模态",
+        "推理"
+      ],
+      "date": "2026-12-27",
+      "url": "2026-w52-practice.html"
+    },
+    {
       "title": "Joint Discrete Diffusion",
       "summary": "联合离散扩散：面向 LLM 训练与推理的工程实践 离散扩散模型（Discrete Diffusion）在文本生成任务中已经展现出与自回归（AR）模型不同的并行解...",
       "tags": [
