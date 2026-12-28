@@ -4,6 +4,14 @@
   "updates": [
     {
       "type": "paper",
+      "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+      "summary": "架构 · ⭐⭐⭐",
+      "date": "2026-12-27",
+      "category": "架构",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
       "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
       "summary": "应用 · ⭐⭐⭐",
       "date": "2026-12-27",
@@ -16,14 +24,6 @@
       "summary": "工程 · ⭐⭐⭐",
       "date": "2026-12-26",
       "category": "工程",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
-      "summary": "算法 · ⭐⭐⭐",
-      "date": "2026-12-26",
-      "category": "算法",
       "url": "graph.html"
     },
     {
