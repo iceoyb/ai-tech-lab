@@ -4,6 +4,14 @@
   "updates": [
     {
       "type": "paper",
+      "title": "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded",
+      "summary": "架构 · ⭐⭐⭐",
+      "date": "2026-12-29",
+      "category": "架构",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
       "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
       "summary": "架构 · ⭐⭐⭐",
       "date": "2026-12-27",
@@ -16,14 +24,6 @@
       "summary": "应用 · ⭐⭐⭐",
       "date": "2026-12-27",
       "category": "应用",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
-      "summary": "工程 · ⭐⭐⭐",
-      "date": "2026-12-26",
-      "category": "工程",
       "url": "graph.html"
     },
     {
@@ -51,5 +51,5 @@
       "url": "weekly/"
     }
   ],
-  "latest_date": "2026-12-27"
+  "latest_date": "2026-12-29"
 }
