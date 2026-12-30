@@ -6,8 +6,8 @@
       "description": "LLM应用开发框架",
       "category": "框架",
       "usage_count": 1,
-      "success_rate": 1.0,
-      "last_used": "2026-12-29T07:00:36.700312",
+      "success_rate": 0.0,
+      "last_used": "2026-12-30T07:00:33.254374",
       "notes": ""
     },
     {
@@ -26,8 +26,8 @@
       "description": "RAG和数据检索框架",
       "category": "框架",
       "usage_count": 1,
-      "success_rate": 0.0,
-      "last_used": "2026-12-26T07:00:38.596508",
+      "success_rate": 1.0,
+      "last_used": "2026-12-30T07:00:33.254325",
       "notes": ""
     },
     {
