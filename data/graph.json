@@ -1,14 +1,14 @@
 {
   "stats": {
-    "total_nodes": 594,
-    "total_edges": 3391,
+    "total_nodes": 596,
+    "total_edges": 3401,
     "categories": {
       "学术": 5,
       "工具": 77,
-      "工程": 98,
+      "工程": 99,
       "应用": 31,
       "未分类": 6,
-      "架构": 169,
+      "架构": 170,
       "测试": 1,
       "理论": 49,
       "算法": 55,
@@ -16,6 +16,30 @@
     }
   },
   "nodes": [
+    {
+      "id": "c2e32437d4b8",
+      "title": "WorldBind: Surfel-Anchored Memory for Persistent World Generation",
+      "category": "工程",
+      "tags": [
+        "安全",
+        "评估"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-31T08:02:16.141949"
+    },
+    {
+      "id": "738970f764da",
+      "title": "Toner: Improving Muon and AdamW with Input Geometry",
+      "category": "架构",
+      "tags": [
+        "LLM",
+        "训练"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-30T21:02:08.277697"
+    },
     {
       "id": "dc04870d4a93",
       "title": "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded",
@@ -28107,6 +28131,66 @@
       "target": "cd3280b67cf1",
       "relation": "similar",
       "weight": 1.1
+    },
+    {
+      "source": "738970f764da",
+      "target": "a8d020178d61",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "738970f764da",
+      "target": "9af1d14c3416",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "738970f764da",
+      "target": "214ee5ba46f6",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "738970f764da",
+      "target": "b009af9b2faf",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "738970f764da",
+      "target": "30bbe9cb3b17",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "c2e32437d4b8",
+      "target": "f69b082ac17f",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "c2e32437d4b8",
+      "target": "29aa68991954",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "c2e32437d4b8",
+      "target": "6ec492594263",
+      "relation": "similar",
+      "weight": 0.6
+    },
+    {
+      "source": "c2e32437d4b8",
+      "target": "1bb0decd6dd3",
+      "relation": "similar",
+      "weight": 0.6
+    },
+    {
+      "source": "c2e32437d4b8",
+      "target": "143a101cd77e",
+      "relation": "similar",
+      "weight": 0.6
     }
   ]
 }
