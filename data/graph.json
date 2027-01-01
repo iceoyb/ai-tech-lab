@@ -1,14 +1,14 @@
 {
   "stats": {
-    "total_nodes": 596,
-    "total_edges": 3401,
+    "total_nodes": 598,
+    "total_edges": 3412,
     "categories": {
       "学术": 5,
       "工具": 77,
       "工程": 99,
       "应用": 31,
       "未分类": 6,
-      "架构": 170,
+      "架构": 172,
       "测试": 1,
       "理论": 49,
       "算法": 55,
@@ -16,6 +16,34 @@
     }
   },
   "nodes": [
+    {
+      "id": "a679a842bba8",
+      "title": "Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs",
+      "category": "架构",
+      "tags": [
+        "Agent",
+        "LLM",
+        "安全"
+      ],
+      "depth": 3,
+      "mastery": 0.0,
+      "created_at": "2026-12-31T21:01:54.271906"
+    },
+    {
+      "id": "6b3418554c17",
+      "title": "Improving Audio Grounding in Referring Audio-Visual Segmentation via Counterfactual Audio-Text Intervention",
+      "category": "架构",
+      "tags": [
+        "LLM",
+        "多模态",
+        "训练",
+        "开源",
+        "视觉"
+      ],
+      "depth": 2,
+      "mastery": 0.0,
+      "created_at": "2026-12-31T12:01:48.581217"
+    },
     {
       "id": "c2e32437d4b8",
       "title": "WorldBind: Surfel-Anchored Memory for Persistent World Generation",
@@ -28191,6 +28219,72 @@
       "target": "143a101cd77e",
       "relation": "similar",
       "weight": 0.6
+    },
+    {
+      "source": "2e1ad598f7a3",
+      "target": "c2e32437d4b8",
+      "relation": "similar",
+      "weight": 0.5
+    },
+    {
+      "source": "6b3418554c17",
+      "target": "1779d3e937ad",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "6b3418554c17",
+      "target": "17a80736d414",
+      "relation": "similar",
+      "weight": 1.4
+    },
+    {
+      "source": "6b3418554c17",
+      "target": "2511691455db",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "6b3418554c17",
+      "target": "cdb3a2d9959f",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "6b3418554c17",
+      "target": "85d11145bd5c",
+      "relation": "similar",
+      "weight": 1.2
+    },
+    {
+      "source": "a679a842bba8",
+      "target": "9c0a8a15ebeb",
+      "relation": "similar",
+      "weight": 1.1
+    },
+    {
+      "source": "a679a842bba8",
+      "target": "075e8a577674",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "a679a842bba8",
+      "target": "7d90bf026363",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "a679a842bba8",
+      "target": "ec3d1646018b",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "a679a842bba8",
+      "target": "c2c40429365f",
+      "relation": "similar",
+      "weight": 0.8
     }
   ]
 }
