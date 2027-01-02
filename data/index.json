@@ -4,6 +4,14 @@
   "updates": [
     {
       "type": "paper",
+      "title": "WorldRW: Consistent Long-Range World Generation by Learning to Read and Write an Online 3D Gaussian Scene",
+      "summary": "未分类 · ⭐⭐⭐",
+      "date": "2027-01-01",
+      "category": "未分类",
+      "url": "graph.html"
+    },
+    {
+      "type": "paper",
       "title": "Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs",
       "summary": "架构 · ⭐⭐⭐",
       "date": "2026-12-31",
@@ -16,14 +24,6 @@
       "summary": "架构 · ⭐⭐",
       "date": "2026-12-31",
       "category": "架构",
-      "url": "graph.html"
-    },
-    {
-      "type": "paper",
-      "title": "WorldBind: Surfel-Anchored Memory for Persistent World Generation",
-      "summary": "工程 · ⭐⭐⭐",
-      "date": "2026-12-31",
-      "category": "工程",
       "url": "graph.html"
     },
     {
@@ -51,5 +51,5 @@
       "url": "weekly/"
     }
   ],
-  "latest_date": "2026-12-31"
+  "latest_date": "2027-01-01"
 }
