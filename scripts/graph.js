@@ -16,7 +16,11 @@ const CATEGORY_COLORS = {
 
 let allNodes = [], allEdges = [];
 let simulation, svg, g, zoom;
-let activeCategories = new Set();
+const activeCategories = new Set();
+const edgeKeys = new WeakMap();
+let nodeDrag, link, node;
+let linkElements = [], nodeElements = [], labelElements = [];
+let labelsVisible = true;
 
 document.addEventListener('DOMContentLoaded', () => {
   loadGraph();
@@ -29,6 +33,7 @@ async function loadGraph() {
     
     allNodes = data.nodes;
     allEdges = data.edges;
+    allEdges.forEach((edge, i) => edgeKeys.set(edge, i));
     
     // 更新统计
     document.getElementById('gsNodes').textContent = data.stats.total_nodes.toLocaleString();
@@ -87,6 +92,9 @@ function initGraph() {
   svg.call(zoom);
   
   g = svg.append('g');
+  for (const name of ['links', 'nodes', 'labels']) g.append('g').attr('class', name);
+  nodeDrag = drag();
+  labelsVisible = document.getElementById('showLabels')?.checked ?? true;
   
   // 初始化力导向图
   simulation = d3.forceSimulation(allNodes)
@@ -95,6 +103,7 @@ function initGraph() {
     .force('center', d3.forceCenter(width / 2, height / 2))
     .force('collision', d3.forceCollide().radius(18));
   
+  simulation.on('tick', drawPositions);
   renderGraph(allNodes, allEdges);
   
   // 响应式
@@ -108,66 +117,72 @@ function initGraph() {
 }
 
 function renderGraph(nodes, edges) {
-  g.selectAll('*').remove();
-  
-  // 连线
-  const link = g.append('g')
-    .selectAll('line')
-    .data(edges)
-    .join('line')
-    .attr('stroke', '#2a3a55')
-    .attr('stroke-opacity', 0.5)
-    .attr('stroke-width', d => Math.sqrt(d.weight) || 1);
-  
-  // 节点
-  const node = g.append('g')
-    .selectAll('circle')
-    .data(nodes)
-    .join('circle')
-    .attr('r', d => 6 + (d.mastery || 0) * 8)
-    .attr('fill', d => CATEGORY_COLORS[d.category] || '#6b7280')
-    .attr('fill-opacity', 0.85)
-    .attr('stroke', d => CATEGORY_COLORS[d.category] || '#6b7280')
-    .attr('stroke-width', 1.5)
-    .style('cursor', 'pointer')
-    .call(drag())
-    .on('mouseover', showTooltip)
-    .on('mouseout', hideTooltip)
-    .on('click', (e, d) => {
-      // 高亮关联节点
-      highlightNode(d, node, link);
-    });
-  
-  // 标签
-  const label = g.append('g')
-    .attr('class', 'labels')
-    .selectAll('text')
-    .data(nodes)
-    .join('text')
-    .text(d => truncate(d.title, 20))
-    .attr('font-size', '10px')
-    .attr('fill', '#94a3b8')
-    .attr('text-anchor', 'middle')
-    .attr('dy', -10)
-    .style('pointer-events', 'none')
-    .style('opacity', 0.8);
-  
-  // 位置更新
-  simulation.on('tick', () => {
-    link
-      .attr('x1', d => d.source.x)
-      .attr('y1', d => d.source.y)
-      .attr('x2', d => d.target.x)
-      .attr('y2', d => d.target.y);
-    
-    node
-      .attr('cx', d => d.x)
-      .attr('cy', d => d.y);
-    
-    label
-      .attr('x', d => d.x)
-      .attr('y', d => d.y);
-  });
+  link = g.select('.links').selectAll('line').data(edges, d => edgeKeys.get(d))
+    .join(enter => enter.append('line')
+      .attr('stroke', '#2a3a55')
+      .attr('stroke-opacity', 0.5)
+      .attr('stroke-width', d => Math.sqrt(d.weight) || 1)
+      .each(function() { drawLink(this); }));
+
+  node = g.select('.nodes').selectAll('circle').data(nodes, d => d.id)
+    .join(enter => enter.append('circle')
+      .attr('r', d => 6 + (d.mastery || 0) * 8)
+      .attr('fill', d => CATEGORY_COLORS[d.category] || '#6b7280')
+      .attr('fill-opacity', 0.85)
+      .attr('stroke', d => CATEGORY_COLORS[d.category] || '#6b7280')
+      .attr('stroke-width', 1.5)
+      .style('cursor', 'pointer')
+      .call(nodeDrag)
+      .on('mouseover', showTooltip)
+      .on('mouseout', hideTooltip)
+      .on('click', (e, d) => highlightNode(d, node, link))
+      .each(function() { drawNode(this); }));
+
+  const label = g.select('.labels').selectAll('text').data(nodes, d => d.id)
+    .join(enter => enter.append('text')
+      .text(d => truncate(d.title, 20))
+      .attr('font-size', '10px')
+      .attr('fill', '#94a3b8')
+      .attr('text-anchor', 'middle')
+      .attr('dy', -10)
+      .style('pointer-events', 'none')
+      .style('opacity', 0.8)
+      .each(function() { if (labelsVisible) drawLabel(this); }));
+
+  linkElements = link.nodes();
+  nodeElements = node.nodes();
+  labelElements = label.nodes();
+  g.select('.labels').style('display', labelsVisible ? null : 'none');
+}
+
+function drawLink(el) {
+  const {source, target} = el.__data__;
+  el.setAttribute('x1', source.x);
+  el.setAttribute('y1', source.y);
+  el.setAttribute('x2', target.x);
+  el.setAttribute('y2', target.y);
+}
+
+function drawNode(el) {
+  const {x, y} = el.__data__;
+  el.setAttribute('cx', x);
+  el.setAttribute('cy', y);
+}
+
+function drawLabel(el) {
+  const {x, y} = el.__data__;
+  el.setAttribute('x', x);
+  el.setAttribute('y', y);
+}
+
+function drawPositions() {
+  linkElements.forEach(drawLink);
+  nodeElements.forEach(drawNode);
+  drawLabels();
+}
+
+function drawLabels() {
+  if (labelsVisible) labelElements.forEach(drawLabel);
 }
 
 function drag() {
@@ -227,11 +242,8 @@ function updateFilter() {
     nodeIds.has(typeof e.target === 'object' ? e.target.id : e.target)
   );
   
-  // 重置节点位置
-  filteredNodes.forEach(n => {
-    if (!n.x) { n.x = Math.random() * 800; n.y = Math.random() * 600; }
-  });
-  
+  // D3 初始化未定义或 NaN 的坐标，保留合法的 0 坐标与已布局位置。
+  hideTooltip();
   simulation.nodes(filteredNodes);
   simulation.force('link').links(filteredEdges);
   simulation.alpha(0.5).restart();
@@ -240,6 +252,7 @@ function updateFilter() {
 }
 
 function resetZoom() {
+  if (!svg || !zoom) return;
   svg.transition().duration(500).call(
     zoom.transform,
     d3.zoomIdentity
@@ -248,7 +261,10 @@ function resetZoom() {
 
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('showLabels')?.addEventListener('change', (e) => {
-    d3.select('.labels').style('opacity', e.target.checked ? 0.8 : 0);
+    labelsVisible = e.target.checked;
+    if (!g) return;
+    g.select('.labels').style('display', labelsVisible ? null : 'none');
+    drawLabels();
   });
 });
 
